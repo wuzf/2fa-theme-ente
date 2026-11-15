@@ -1,0 +1,690 @@
+/* All rules belong to the theme. Host dialogs receive SDK appearance tokens. */
+.ente-theme,
+.ente-theme *,
+.ente-theme *::before,
+.ente-theme *::after {
+  box-sizing: border-box;
+}
+.ente-theme {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 100svh;
+  background: var(--ente-canvas);
+  color: var(--ente-ink);
+  font: 14px / 1.55 var(--ente-font);
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+.ente-theme [hidden] {
+  display: none !important;
+}
+.ente-theme :where(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+.ente-theme :where(button, input, select, textarea) {
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+}
+.ente-theme :where(a) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.ente-theme :where(button, summary, a, input, select, textarea):focus-visible {
+  outline: var(--ente-focus);
+  outline-offset: 3px;
+}
+.ente-theme ::selection {
+  background: var(--ente-accent-soft);
+  color: var(--ente-ink);
+}
+.ente-theme .ente-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ente-theme .ente-skip-link {
+  position: fixed;
+  z-index: 10010;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  transform: translateY(-200%);
+  border: 1px solid var(--ente-accent);
+  border-radius: 10px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-skip-link:focus {
+  transform: none;
+}
+.ente-theme .ente-display {
+  font-family: var(--ente-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.ente-theme .ente-muted {
+  color: var(--ente-muted);
+}
+.ente-theme .ente-topbar {
+  border-bottom: 1px solid var(--ente-line);
+}
+.ente-theme .ente-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--ente-content-width);
+  min-height: 76px;
+  margin-inline: auto;
+  padding: 12px 28px;
+}
+.ente-theme .ente-brand {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+.ente-theme .ente-brand > div {
+  min-width: 0;
+}
+.ente-theme .ente-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--ente-accent-fill);
+  font:
+    42px / 1 Georgia,
+    serif;
+}
+.ente-theme .ente-brand-name {
+  font-size: 28px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ente-theme .ente-topbar-actions {
+  flex: 0 0 auto;
+}
+.ente-theme .ente-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid var(--ente-line);
+  border-radius: 10px;
+  background: var(--ente-panel);
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+@media (hover: hover) {
+  .ente-theme .ente-button:not(:disabled):hover {
+    background: var(--ente-track);
+    border-color: var(--ente-muted);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-button:not(:disabled):active {
+    background: var(--ente-track);
+    border-color: var(--ente-muted);
+  }
+}
+.ente-theme .ente-button.is-primary {
+  background: var(--ente-accent-fill);
+  color: var(--ente-accent-text);
+  border-color: transparent;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .ente-theme .ente-button.is-primary:not(:disabled):hover {
+    background: var(--ente-accent);
+    border-color: transparent;
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-button.is-primary:not(:disabled):active {
+    background: var(--ente-accent);
+    border-color: transparent;
+  }
+}
+.ente-theme .ente-button.is-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.ente-theme .ente-button.is-quiet[aria-expanded="true"] {
+  background: var(--ente-track);
+  border-color: transparent;
+}
+@media (hover: hover) {
+  .ente-theme .ente-button.is-quiet:not(:disabled):hover {
+    background: var(--ente-track);
+    border-color: transparent;
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-button.is-quiet:not(:disabled):active {
+    background: var(--ente-track);
+    border-color: transparent;
+  }
+}
+.ente-theme .ente-button[aria-pressed="true"] {
+  background: var(--ente-accent-soft);
+  border-color: var(--ente-accent);
+  color: var(--ente-accent);
+}
+.ente-theme .ente-button.is-icon {
+  width: 44px;
+  padding: 8px;
+}
+.ente-theme :where(button):disabled {
+  cursor: not-allowed;
+}
+.ente-theme .ente-button:disabled,
+.ente-theme .ente-menu-item:disabled {
+  opacity: 0.6;
+}
+.ente-theme .ente-workspace {
+  width: 100%;
+  max-width: var(--ente-content-width);
+  margin-inline: auto;
+  padding: 16px 28px 48px;
+}
+.ente-theme .ente-section-title {
+  font-family: var(--ente-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.ente-theme .ente-section-description {
+  grid-column: 1 / -1;
+  color: var(--ente-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 205px) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ente-theme .ente-toolbar-controls,
+.ente-theme .ente-display-disclosure {
+  display: contents;
+}
+.ente-theme .ente-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 10px 0 15px;
+  border: 1px solid var(--ente-line);
+  border-radius: 12px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-search::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border: 1.5px solid var(--ente-muted);
+  border-radius: 50%;
+}
+.ente-theme .ente-search::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 27px;
+  width: 6px;
+  height: 1.5px;
+  background: var(--ente-muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.ente-theme .ente-search:focus-within {
+  outline: var(--ente-focus);
+  outline-offset: 2px;
+}
+.ente-theme .ente-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.ente-theme input::placeholder {
+  color: var(--ente-muted);
+  opacity: 1;
+}
+.ente-theme .ente-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1px solid var(--ente-line);
+  border-radius: 10px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-select-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--ente-muted);
+  font-size: 12px;
+}
+.ente-theme .ente-select-field select {
+  width: 100%;
+  color: var(--ente-ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.ente-theme .ente-display-panel {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--ente-line);
+  border-radius: 12px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-group + .ente-group {
+  margin-top: 24px;
+}
+.ente-theme .ente-group-title {
+  margin: 0 0 10px;
+  color: var(--ente-muted);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ente-theme .ente-card {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--ente-line);
+  border-radius: 14px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-card[data-menu-open="true"] {
+  z-index: 30;
+}
+.ente-theme .ente-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ente-theme .ente-service-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--ente-line);
+  border-radius: 10px;
+  background: var(--ente-canvas);
+  color: var(--ente-accent);
+  font: 20px / 1 var(--ente-display);
+}
+.ente-theme .ente-account-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ente-theme .ente-account-name {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-account-address {
+  margin-top: 2px;
+  color: var(--ente-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-account-menu {
+  position: relative;
+  flex: 0 0 auto;
+  margin: -4px -7px -4px 0;
+}
+.ente-theme .ente-account-menu > .ente-button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ente-muted);
+  font-size: 20px;
+}
+.ente-theme .ente-account-menu > .ente-button[aria-expanded="true"] {
+  background: var(--ente-track);
+  color: var(--ente-ink);
+}
+.ente-theme .ente-menu-popover {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 210px;
+  max-width: calc(100vw - 48px);
+  padding: 5px;
+  border: 1px solid var(--ente-line);
+  border-radius: 12px;
+  background: var(--ente-panel);
+  box-shadow: var(--ente-popover-shadow);
+}
+.ente-theme .ente-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ente-theme .ente-menu-item:not(:disabled):hover {
+    background: var(--ente-track);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-menu-item:not(:disabled):active {
+    background: var(--ente-track);
+  }
+}
+.ente-theme .ente-menu-item.is-danger {
+  color: var(--ente-red);
+}
+.ente-theme .ente-codes {
+  min-width: 0;
+}
+.ente-theme .ente-copy-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ente-theme .ente-copy-code:not(:disabled):hover {
+    background: var(--ente-accent-soft);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-copy-code:not(:disabled):active {
+    background: var(--ente-accent-soft);
+  }
+}
+.ente-theme .ente-copy-code:disabled {
+  color: var(--ente-muted);
+}
+.ente-theme .ente-copy-symbol {
+  flex: 0 0 auto;
+  color: var(--ente-muted);
+  font: 22px / 1 var(--ente-font);
+}
+.ente-theme .ente-otp-value {
+  display: inline-block;
+  color: var(--ente-ink);
+  font: 34px / 1.25 var(--ente-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+.ente-theme .ente-otp-value[data-digits="8"] {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+.ente-theme .ente-otp-value[data-digits="9"],
+.ente-theme .ente-otp-value[data-digits="10"] {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+.ente-theme .ente-otp-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ente-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ente-theme .ente-otp-next:not(:disabled):hover {
+    color: var(--ente-accent);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-otp-next:not(:disabled):active {
+    color: var(--ente-accent);
+  }
+}
+.ente-theme .ente-next-value {
+  font-family: var(--ente-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ente-theme .ente-code-status {
+  display: block;
+  color: var(--ente-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-hotp-label {
+  color: var(--ente-muted);
+  font-size: 10px;
+}
+.ente-theme .ente-expiry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  min-height: 18px;
+}
+.ente-theme .ente-expiry-label {
+  order: 1;
+  flex: 0 0 auto;
+  color: var(--ente-muted);
+  font-size: 11px;
+}
+.ente-theme .ente-expiry-label strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ente-theme .ente-card[data-type="TOTP"] .ente-expiry-label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ente-theme .ente-progress {
+  flex: 1 1 auto;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--ente-track);
+}
+.ente-theme .ente-progress-fill {
+  display: block;
+  width: var(--ente-progress, 0%);
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ente-accent-fill);
+}
+.ente-theme .ente-expiry[data-expiring="true"] .ente-progress-fill {
+  background: var(--ente-amber);
+}
+.ente-theme .ente-expiry[data-expiring="true"] .ente-expiry-label strong {
+  color: var(--ente-amber);
+}
+.ente-theme .ente-empty-state {
+  padding: 48px 24px;
+  border: 1px dashed var(--ente-line);
+  border-radius: 14px;
+  background: var(--ente-panel);
+  text-align: center;
+}
+.ente-theme .ente-empty-state h3 {
+  font: 26px / 1.4 var(--ente-display);
+}
+.ente-theme .ente-empty-state p {
+  max-width: 44ch;
+  margin: 10px auto 20px;
+  color: var(--ente-muted);
+}
+.ente-theme .ente-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ente-line);
+  color: var(--ente-muted);
+  font-size: 11px;
+}
+.ente-theme .ente-footer > :first-child {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+/* The 2FA version and project links take their own line under the credit. */
+.ente-theme .ente-footer-about {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.ente-theme .ente-footer-about[hidden],
+.ente-theme .ente-footer-about [hidden] {
+  display: none;
+}
+.ente-theme .ente-footer-version {
+  color: var(--ente-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ente-theme .ente-footer-update {
+  color: var(--ente-chip-text);
+  font-weight: 600;
+}
+/* On phones the four links would wrap one at a time and leave one alone on a
+   line: the version and the update share the first row, the links a 2×2 grid. */
+@media (max-width: 600px) {
+  .ente-theme .ente-footer-about {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+  .ente-theme .ente-footer-about > * {
+    justify-self: start;
+  }
+  /* The links start a row of their own, with or without the update link. */
+  .ente-theme .ente-footer-update + .ente-footer-link {
+    grid-column: 1;
+  }
+}
+.ente-theme button.ente-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* The bottom margin keeps the scrolled-in notice clear of the floating scan button. */
+.ente-theme .ente-license-panel {
+  margin-top: 14px;
+  padding: 14px 18px 18px;
+  border-radius: 12px;
+  background: var(--ente-card);
+  box-shadow: var(--ente-card-shadow);
+  scroll-margin-bottom: 96px;
+}
+.ente-theme .ente-license-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.ente-theme .ente-license-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ente-theme .ente-license-text {
+  max-height: 50vh;
+  margin: 0;
+  overflow: auto;
+  color: var(--ente-ink);
+  font: 12px / 1.5 var(--ente-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The accessible theme clear action replaces the browser search glyph. */
+.ente-theme .ente-search input[type="search"]::-webkit-search-cancel-button,
+.ente-theme .ente-search input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.ente-theme .ente-service-mark.has-icon {
+  overflow: hidden;
+}
+.ente-theme .ente-service-mark > img {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}

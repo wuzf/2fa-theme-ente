@@ -1,0 +1,899 @@
+/* Authenticator layout: an app bar with a menu button, a centred title and
+   filter and search icons, tag chips below it, and a grid of flat code cards.
+   Each card carries its countdown as a thin line along its top edge, the
+   service icon sits top right, the next code bottom right, and scanning is a
+   round floating button in the corner. */
+.ente-theme {
+  --ente-content-width: 1400px; /* the default interface's width */
+}
+
+/* App bar. */
+.ente-theme .ente-topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border: 0;
+  /* No backdrop-filter: it would anchor the fixed scan button to the bar. */
+  background: var(--ente-canvas);
+}
+.ente-theme .ente-topbar-inner {
+  display: grid;
+  grid-template-columns: minmax(88px, 1fr) auto minmax(88px, 1fr);
+  grid-template-areas:
+    "menu brand tools"
+    "search search search"
+    "services services services";
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 0;
+  padding: 8px 24px 12px;
+}
+.ente-theme .ente-topbar-actions {
+  display: contents;
+}
+.ente-theme .ente-brand {
+  grid-area: brand;
+  justify-content: center;
+  min-width: 0;
+}
+.ente-theme .ente-brand-mark {
+  display: none;
+}
+.ente-theme .ente-brand-name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.ente-theme .ente-header-tools {
+  position: relative;
+  display: flex;
+  grid-area: tools;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Icon buttons: the text stays as the accessible name, the glyph is drawn. */
+.ente-theme .ente-topbar-actions .ente-button[data-value="more"],
+.ente-theme .ente-header-tools > .ente-button,
+.ente-theme .ente-display-disclosure > .ente-button {
+  position: relative;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ente-ink);
+  font-size: 0;
+  /* The hidden label is a flex item too; a gap would push the glyph 4px aside. */
+  gap: 0;
+}
+.ente-theme .ente-topbar-actions .ente-button[data-value="more"] {
+  grid-area: menu;
+  justify-self: start;
+  margin-left: -10px;
+}
+.ente-theme .ente-topbar-actions .ente-button[data-value="more"]::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow:
+    0 -7px 0 currentColor,
+    0 7px 0 currentColor;
+}
+.ente-theme .ente-header-tools [data-action="display"]::before {
+  content: "";
+  width: 18px;
+  height: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) top center / 18px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom center / 6px 2px
+      no-repeat;
+}
+.ente-theme .ente-search-toggle::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin: -4px 0 0 -4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.ente-theme .ente-search-toggle::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 26px;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.ente-theme .ente-display-disclosure > .ente-button[aria-expanded="true"],
+.ente-theme .ente-header-tools > .ente-button[aria-expanded="true"] {
+  background: var(--ente-track);
+}
+@media (hover: hover) {
+  .ente-theme
+    .ente-topbar-actions
+    .ente-button[data-value="more"]:not(:disabled):hover,
+  .ente-theme .ente-display-disclosure > .ente-button:not(:disabled):hover,
+  .ente-theme .ente-header-tools > .ente-button:not(:disabled):hover {
+    background: var(--ente-track);
+  }
+}
+@media (hover: none) {
+  .ente-theme
+    .ente-topbar-actions
+    .ente-button[data-value="more"]:not(:disabled):active,
+  .ente-theme .ente-display-disclosure > .ente-button:not(:disabled):active,
+  .ente-theme .ente-header-tools > .ente-button:not(:disabled):active {
+    background: var(--ente-track);
+  }
+}
+
+/* View options drop down from the filter icon. */
+/* The panel is anchored to the icon group so it stays inside narrow screens. */
+.ente-theme .ente-display-disclosure {
+  position: static;
+  display: block;
+}
+.ente-theme .ente-header-tools .ente-display-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(520px, calc(100vw - 32px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  box-shadow: var(--ente-popover-shadow);
+}
+
+/* Search opens below the bar. */
+.ente-theme:not([data-search="true"]) .ente-topbar .ente-search {
+  display: none;
+}
+.ente-theme .ente-topbar .ente-search {
+  grid-area: search;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ente-track);
+}
+.ente-theme .ente-topbar .ente-search input {
+  min-height: 42px;
+}
+
+/* Tag chips. */
+.ente-theme .ente-service-nav {
+  grid-area: services;
+  margin: 0 -24px;
+  padding: 0 24px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.ente-theme .ente-service-nav::-webkit-scrollbar {
+  display: none;
+}
+.ente-theme .ente-service-nav[data-fade-end="true"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+.ente-theme .ente-service-nav[data-fade-start="true"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+.ente-theme .ente-service-nav[data-fade-start="true"][data-fade-end="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent
+  );
+}
+.ente-theme .ente-service-list {
+  display: flex;
+  gap: 10px;
+}
+.ente-theme .ente-service-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid var(--ente-chip-line);
+  border-radius: 999px;
+  background: var(--ente-chip);
+  color: var(--ente-chip-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ente-theme .ente-service-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ente-theme .ente-service-item-count {
+  display: none;
+}
+@media (hover: hover) {
+  .ente-theme .ente-service-item:not(:disabled):hover {
+    border-color: var(--ente-accent-fill);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-service-item:not(:disabled):active {
+    border-color: var(--ente-accent-fill);
+    /* A finger hides the border; the pill's own tint shows the press. */
+    background: var(--ente-accent-soft);
+  }
+}
+.ente-theme .ente-service-item[aria-pressed="true"] {
+  border-color: transparent;
+  background: #722ed1;
+  color: #ffffff;
+}
+
+/* Floating scan button. */
+.ente-theme .ente-topbar-actions .ente-button.is-primary {
+  position: fixed;
+  z-index: 40;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ente-fab);
+  color: var(--ente-fab-ink);
+  box-shadow:
+    0 6px 16px rgb(0 0 0 / 28%),
+    0 2px 4px rgb(0 0 0 / 18%);
+  font-size: 0;
+}
+/* The plus is two bars centred on the button, not a font glyph whose
+   metrics would push it off centre. */
+.ente-theme .ente-topbar-actions .ente-button.is-primary::before,
+.ente-theme .ente-topbar-actions .ente-button.is-primary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.ente-theme .ente-topbar-actions .ente-button.is-primary::after {
+  width: 2px;
+  height: 22px;
+}
+@media (hover: hover) {
+  .ente-theme
+    .ente-topbar-actions
+    .ente-button.is-primary:not(:disabled):hover {
+    background: var(--ente-fab);
+    filter: brightness(1.25);
+  }
+}
+@media (hover: none) {
+  .ente-theme
+    .ente-topbar-actions
+    .ente-button.is-primary:not(:disabled):active {
+    background: var(--ente-fab);
+    filter: brightness(1.25);
+  }
+}
+/* Dragging moves the button; the page must not scroll under the finger. */
+.ente-theme .ente-topbar-actions .ente-button.is-primary {
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ente-theme .ente-topbar-actions .ente-button.is-primary[data-dragging="true"] {
+  cursor: grabbing;
+  box-shadow:
+    0 12px 28px rgb(0 0 0 / 32%),
+    0 4px 8px rgb(0 0 0 / 20%);
+}
+/* Open, the plus turns into a close cross above the ways to add an account. */
+.ente-theme .ente-topbar-actions .ente-button.is-primary::before,
+.ente-theme .ente-topbar-actions .ente-button.is-primary::after {
+  transition: transform 160ms ease;
+}
+.ente-theme
+  .ente-topbar-actions
+  .ente-button.is-primary[aria-expanded="true"]::before,
+.ente-theme
+  .ente-topbar-actions
+  .ente-button.is-primary[aria-expanded="true"]::after {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.ente-theme .ente-add-scrim {
+  position: fixed;
+  z-index: 39;
+  inset: 0;
+  background: rgb(0 0 0 / 55%);
+}
+.ente-theme .ente-add-menu {
+  position: fixed;
+  z-index: 41;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 14px;
+}
+.ente-theme .ente-add-menu[data-vertical="up"] {
+  bottom: var(--ente-add-y);
+}
+.ente-theme .ente-add-menu[data-vertical="down"] {
+  top: var(--ente-add-y);
+  flex-direction: column;
+}
+.ente-theme .ente-add-menu[data-side="right"] {
+  right: var(--ente-add-x);
+}
+.ente-theme .ente-add-menu[data-side="left"] {
+  left: var(--ente-add-x);
+  align-items: flex-start;
+}
+.ente-theme .ente-add-scrim[hidden],
+.ente-theme .ente-add-menu[hidden],
+.ente-theme .ente-add-item[hidden] {
+  display: none;
+}
+.ente-theme .ente-add-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: ente-add-in 160ms ease both;
+}
+.ente-theme .ente-add-menu[data-side="left"] .ente-add-item {
+  flex-direction: row-reverse;
+}
+.ente-theme .ente-add-label,
+.ente-theme .ente-add-icon {
+  background: var(--ente-fab);
+  color: var(--ente-fab-ink);
+  box-shadow:
+    0 6px 16px rgb(0 0 0 / 28%),
+    0 2px 4px rgb(0 0 0 / 18%);
+}
+.ente-theme .ente-add-label {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ente-theme .ente-add-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+.ente-theme .ente-add-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .ente-theme .ente-add-item:not(:disabled):hover .ente-add-icon,
+  .ente-theme .ente-add-item:not(:disabled):hover .ente-add-label {
+    filter: brightness(1.25);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-add-item:not(:disabled):active .ente-add-icon,
+  .ente-theme .ente-add-item:not(:disabled):active .ente-add-label {
+    filter: brightness(1.25);
+  }
+}
+.ente-theme .ente-add-item:not(:disabled):active .ente-add-icon {
+  transform: scale(0.94);
+}
+.ente-theme .ente-add-item:focus-visible {
+  outline: none;
+}
+.ente-theme .ente-add-item:focus-visible .ente-add-icon {
+  outline: var(--ente-focus);
+  outline-offset: 3px;
+}
+.ente-theme .ente-add-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+@keyframes ente-add-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ente-add-shift, 8px));
+  }
+}
+.ente-theme .ente-add-menu[data-vertical="down"] .ente-add-item {
+  --ente-add-shift: -8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ente-theme .ente-add-item,
+  .ente-theme .ente-topbar-actions .ente-button.is-primary::before,
+  .ente-theme .ente-topbar-actions .ente-button.is-primary::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Workspace. */
+.ente-theme .ente-workspace {
+  padding: 16px 24px 112px;
+}
+.ente-theme .ente-toolbar {
+  display: block;
+  margin: 0;
+}
+.ente-theme .ente-toolbar .ente-page-heading,
+.ente-theme .ente-toolbar .ente-service-filter {
+  display: none;
+}
+.ente-theme .ente-toolbar .ente-section-description:not(.ente-sr-only) {
+  display: block;
+  margin-bottom: 12px;
+}
+.ente-theme .ente-group-title {
+  color: var(--ente-faint);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ente-theme .ente-account-grid {
+  /* The default interface's grid: cards at least 280px wide, four to a row on a wide screen. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+/* Groups lay out on the same columns (subgrid). A group smaller than a row
+   spans only its own cards (set by layoutGroups()), so small groups share rows. */
+.ente-theme .ente-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  align-items: start;
+  gap: 24px 16px;
+}
+.ente-theme .ente-group {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  min-width: 0;
+}
+.ente-theme .ente-group + .ente-group {
+  margin-top: 0;
+}
+.ente-theme .ente-group > .ente-group-title,
+.ente-theme .ente-group > .ente-account-grid {
+  grid-column: 1 / -1;
+}
+.ente-theme .ente-group > .ente-account-grid {
+  grid-template-columns: subgrid;
+}
+
+/* Code cards. */
+.ente-theme .ente-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "identity mark"
+    "code next";
+  align-items: end;
+  gap: 18px 16px;
+  padding: 34px 24px 30px;
+  overflow: visible;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ente-card);
+  box-shadow: none;
+  /* The card keeps one color: no hover tint or tap highlight, which made it
+     flash when its menu was opened. */
+  -webkit-tap-highlight-color: transparent;
+}
+.ente-theme .ente-card-header,
+.ente-theme .ente-codes {
+  display: contents;
+}
+.ente-theme .ente-card .ente-service-mark {
+  grid-area: mark;
+  align-self: start;
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ente-accent);
+  font: 700 24px / 1 var(--ente-font);
+}
+.ente-theme .ente-card .ente-service-mark > img {
+  width: 100%;
+  height: 100%;
+}
+.ente-theme .ente-card .ente-account-identity {
+  grid-area: identity;
+  align-self: start;
+}
+.ente-theme .ente-card .ente-account-name {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ente-theme .ente-card .ente-account-address {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--ente-faint);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ente-theme .ente-card .ente-hotp-label {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--ente-accent-soft);
+  color: var(--ente-accent);
+  font-weight: 600;
+}
+
+/* The menu button shows on hover or focus; right-click and long-press open it too. */
+.ente-theme .ente-card .ente-account-menu {
+  position: absolute;
+  top: 8px;
+  right: 64px;
+  margin: 0;
+}
+.ente-theme .ente-card .ente-account-menu > .ente-button {
+  position: relative;
+  border-radius: 50%;
+  opacity: 0;
+  /* The ⋮ is drawn: a font glyph sits on the baseline, off centre. */
+  font-size: 0;
+}
+.ente-theme .ente-card .ente-account-menu > .ente-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 -6px 0 currentColor,
+    0 6px 0 currentColor;
+  transform: translate(-50%, -50%);
+}
+.ente-theme .ente-card .ente-account-menu > .ente-button[aria-expanded="true"] {
+  border-color: transparent;
+  background: var(--ente-track);
+}
+@media (hover: hover) {
+  .ente-theme
+    .ente-card
+    .ente-account-menu
+    > .ente-button:not(:disabled):hover {
+    border-color: transparent;
+    background: var(--ente-track);
+  }
+}
+@media (hover: none) {
+  .ente-theme
+    .ente-card
+    .ente-account-menu
+    > .ente-button:not(:disabled):active {
+    border-color: transparent;
+    background: var(--ente-track);
+  }
+}
+.ente-theme
+  .ente-card[data-menu-open="true"]
+  .ente-account-menu
+  > .ente-button {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .ente-theme
+    .ente-card:is(:hover, :focus-within)
+    .ente-account-menu
+    > .ente-button {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-card .ente-account-menu > .ente-button {
+    opacity: 0.55;
+  }
+}
+
+.ente-theme .ente-card .ente-copy-code {
+  grid-area: code;
+  justify-content: flex-start;
+  width: auto;
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border-radius: 8px;
+}
+@media (hover: hover) {
+  .ente-theme .ente-card .ente-copy-code:not(:disabled):hover {
+    background: transparent;
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-card .ente-copy-code:not(:disabled):active {
+    background: transparent;
+  }
+}
+.ente-theme .ente-card .ente-otp-value {
+  font: 400 36px / 1.1 var(--ente-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ente-theme .ente-card .ente-otp-value[data-digits="8"] {
+  font-size: 32px;
+}
+.ente-theme .ente-card .ente-otp-value[data-digits="9"],
+.ente-theme .ente-card .ente-otp-value[data-digits="10"] {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+.ente-theme .ente-code-group + .ente-code-group {
+  margin-left: 0.3em;
+}
+/* Narrow grid cards: smaller digits so the next code keeps clear of the current one. */
+.ente-theme .ente-card {
+  container-type: inline-size;
+}
+@container (max-width: 340px) {
+  .ente-theme .ente-card .ente-otp-value {
+    font-size: 32px;
+  }
+  .ente-theme .ente-card .ente-next-value {
+    font-size: 22px;
+  }
+  .ente-theme .ente-card .ente-otp-value[data-digits="8"] {
+    font-size: 26px;
+  }
+  .ente-theme .ente-card .ente-otp-value[data-digits="9"],
+  .ente-theme .ente-card .ente-otp-value[data-digits="10"] {
+    font-size: 22px;
+  }
+  .ente-theme
+    .ente-card:has(
+      .ente-otp-value:is(
+        [data-digits="8"],
+        [data-digits="9"],
+        [data-digits="10"]
+      )
+    )
+    .ente-next-value {
+    font-size: 17px;
+  }
+}
+.ente-theme .ente-card .ente-copy-symbol {
+  display: none;
+}
+.ente-theme .ente-card .ente-code-status {
+  grid-area: next;
+  justify-self: end;
+}
+.ente-theme .ente-card .ente-otp-next {
+  grid-area: next;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ente-faint);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: right;
+  text-transform: lowercase;
+}
+.ente-theme .ente-card .ente-next-value {
+  color: var(--ente-faint);
+  font: 400 26px / 1.1 var(--ente-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ente-theme[data-next-code="false"] .ente-card .ente-otp-next {
+  display: none;
+}
+.ente-theme .ente-card .ente-counter {
+  grid-area: next;
+  align-self: end;
+  justify-self: end;
+  color: var(--ente-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: right;
+  text-transform: lowercase;
+}
+/* A waiting or offline note takes the bottom of the slot; the counter moves up. */
+.ente-theme .ente-card .ente-code-status:not([hidden]) ~ .ente-counter {
+  align-self: start;
+}
+
+/* Countdown line along the top edge. */
+.ente-theme .ente-card .ente-expiry {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  left: 3px;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.ente-theme .ente-card .ente-expiry-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ente-theme .ente-card .ente-progress {
+  height: 4px;
+  border-radius: 0;
+  background: transparent;
+}
+.ente-theme .ente-card .ente-progress-fill {
+  border-radius: 0 0 2px 2px;
+  background: var(--ente-countdown);
+  transition: width 250ms linear;
+}
+.ente-theme
+  .ente-card
+  .ente-expiry:is([data-caution="true"], [data-expiring="true"])
+  .ente-progress-fill {
+  background: var(--ente-caution);
+}
+.ente-theme .ente-card[data-type="HOTP"] .ente-expiry {
+  display: none;
+}
+
+/* Compact density keeps the card but takes out air: about 130px instead of
+   about 175px on a desktop, about 120px instead of about 150px on a phone. */
+.ente-theme[data-density="compact"] .ente-card {
+  gap: 8px 16px;
+  padding: 18px 20px 14px;
+}
+.ente-theme[data-density="compact"] .ente-account-grid {
+  gap: 12px;
+}
+.ente-theme[data-density="compact"] .ente-groups {
+  gap: 18px 12px;
+}
+
+.ente-theme .ente-footer {
+  border-top: 0;
+}
+
+@media (max-width: 600px) {
+  .ente-theme .ente-topbar-inner {
+    padding: 6px 16px 10px;
+  }
+  .ente-theme .ente-brand-name {
+    font-size: 22px;
+  }
+  .ente-theme .ente-service-nav {
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+  }
+  .ente-theme .ente-workspace {
+    padding: 8px 12px 104px;
+  }
+  .ente-theme .ente-account-grid {
+    gap: 12px;
+  }
+  .ente-theme .ente-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity mark"
+      "code next";
+    align-items: end;
+    gap: 14px 12px;
+    padding: 26px 20px 22px;
+  }
+  .ente-theme .ente-card .ente-account-name {
+    font-size: 17px;
+  }
+  .ente-theme .ente-card .ente-account-address {
+    font-size: 13px;
+  }
+  .ente-theme .ente-card .ente-otp-value {
+    font-size: 31px;
+  }
+  .ente-theme .ente-card .ente-next-value {
+    font-size: 21px;
+  }
+  .ente-theme[data-density="compact"] .ente-card {
+    gap: 6px 12px;
+    padding: 16px 18px 12px;
+  }
+  .ente-theme .ente-card .ente-account-menu {
+    position: absolute;
+    top: 8px;
+    right: 60px;
+    left: auto;
+    transform: none;
+  }
+  .ente-theme .ente-card .ente-menu-popover {
+    top: calc(100% + 6px);
+    right: 0;
+  }
+  .ente-theme .ente-topbar-actions .ente-button.is-primary {
+    right: 18px;
+    bottom: 18px;
+  }
+}
+@media (forced-colors: active) {
+  .ente-theme .ente-card .ente-progress-fill {
+    background: Highlight;
+  }
+  .ente-theme .ente-card .ente-account-menu > .ente-button {
+    opacity: 1;
+  }
+}
+
+/* Copying presses the card, like the built-in view. The card copies from anywhere but
+   its menu and other controls (copyFromCard), so those do not press it. */
+.ente-theme
+  .ente-card:active:not(
+    :has(
+      .ente-account-menu :active,
+      :is(
+        a,
+        input,
+        select,
+        textarea,
+        label,
+        button:not([data-action="copy"], [data-action="next"])
+      ):active
+    )
+  ) {
+  background: color-mix(in srgb, var(--ente-accent-fill) 14%, var(--ente-card));
+  outline: var(--ente-focus);
+  outline-offset: 3px;
+}
+
+/* The browser's tap highlight is a square over rounded controls; pressing
+   shows the control's own hover look instead (@media (hover: none) twins). */
+.ente-theme {
+  -webkit-tap-highlight-color: transparent;
+}

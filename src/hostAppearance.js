@@ -1,0 +1,40 @@
+/** Shared visual tokens for host dialogs and public pages; no DOM or theme code required. */
+export function hostAppearance(_settings = {}, dark = false) {
+  return {
+    surface: dark ? "#1b1b1b" : "#ffffff",
+    subtle: dark ? "#000000" : "#fbfbfb",
+    hover: dark ? "#252525" : "#f2f2f2",
+    text: dark ? "#ffffff" : "#000000",
+    muted: dark ? "#b3b3b3" : "#666666",
+    line: dark ? "#333333" : "#e6e6e6",
+    stroke: dark ? "#3d3d3d" : "#dcdcdc",
+    // Host accent is used as both text and fill, so use the stronger purple.
+    accent: dark ? "#b37feb" : "#722ed1",
+    accentHover: dark ? "#c99cf2" : "#5b21b6",
+    accentText: dark ? "#000000" : "#ffffff",
+    selected: dark ? "#390c4f" : "#f9ecff",
+    danger: dark ? "#ff6565" : "#c01f1f",
+    dangerBackground: dark ? "#3d1414" : "#ffeded",
+    dangerFill: dark ? "#ff6565" : "#c01f1f",
+    dangerFillHover: dark ? "#ff8a8a" : "#a01818",
+    dangerText: dark ? "#000000" : "#ffffff",
+    warning: dark ? "#ffc247" : "#8a5a00",
+    warningBackground: dark ? "#3b2f12" : "#fff6e0",
+    success: dark ? "#4fd17f" : "#13703a",
+    successBackground: dark ? "#123d22" : "#e6f7ec",
+    radius: 10,
+    controlRadius: 8,
+    borderWidth: 1,
+    shadow: null,
+    controlShadow: null,
+    fontFamily: [
+      "Inter",
+      "ui-sans-serif",
+      "system-ui",
+      "-apple-system",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif",
+    ],
+  };
+}

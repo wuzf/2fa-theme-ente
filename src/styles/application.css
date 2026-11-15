@@ -1,0 +1,275 @@
+/* Secondary states, management, and responsive behavior. */
+.ente-theme .ente-notice {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: min(480px, calc(100vw - 32px));
+  min-height: 44px;
+  padding: 13px 18px;
+  border: 1px solid var(--ente-line);
+  border-radius: 12px;
+  background: var(--ente-panel);
+  color: var(--ente-ink);
+  box-shadow: var(--ente-popover-shadow);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.ente-theme .ente-notice[data-kind="success"] {
+  border-color: var(--ente-success);
+}
+.ente-theme .ente-notice[data-kind="error"] {
+  border-color: var(--ente-red);
+}
+.ente-theme .ente-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ente-theme .ente-state {
+  padding: 10px 12px;
+  border: 1px solid var(--ente-line);
+  border-radius: 10px;
+  background: var(--ente-panel);
+  font-size: 12px;
+}
+.ente-theme .ente-operation-region,
+.ente-theme .ente-queue-region {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--ente-amber);
+  border-radius: 12px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-operation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.ente-theme .ente-operation strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ente-theme .ente-subpage {
+  max-width: 760px;
+}
+.ente-theme .ente-management-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ente-theme .ente-management-groups {
+  padding: 0 16px;
+  border: 1px solid var(--ente-line);
+  border-radius: 14px;
+  background: var(--ente-panel);
+}
+.ente-theme .ente-management-group + .ente-management-group {
+  border-top: 1px solid var(--ente-line);
+}
+.ente-theme .ente-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ente-theme .ente-group-toggle::after {
+  content: "+";
+  padding-left: 12px;
+  color: var(--ente-muted);
+  font-size: 20px;
+  font-weight: 400;
+}
+.ente-theme .ente-group-toggle[aria-expanded="true"]::after {
+  content: "−";
+}
+.ente-theme .ente-management-list {
+  display: grid;
+  padding: 0 0 12px;
+}
+.ente-theme .ente-feature,
+.ente-theme .ente-management-list > .ente-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ente-theme .ente-feature:not(:disabled):hover {
+    background: var(--ente-track);
+  }
+}
+@media (hover: none) {
+  .ente-theme .ente-feature:not(:disabled):active {
+    background: var(--ente-track);
+  }
+}
+.ente-theme .ente-feature:disabled {
+  color: var(--ente-muted);
+  cursor: not-allowed;
+}
+.ente-theme .ente-feature small {
+  font-size: 12px;
+}
+/* About and signing out are rows of their own, as tall as a section heading. */
+.ente-theme .ente-management-row > .ente-feature {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 4px;
+  font-weight: 600;
+}
+.ente-theme[data-reduced-motion="true"] *,
+.ente-theme[data-reduced-motion="true"] *::before,
+.ente-theme[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 1000px) {
+  .ente-theme .ente-account-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ente-theme .ente-display-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ente-theme .ente-topbar-inner {
+    min-height: 68px;
+    padding: 10px 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ente-theme .ente-brand {
+    gap: 7px;
+    flex: 1 1 120px;
+  }
+  .ente-theme .ente-brand-mark {
+    width: 28px;
+    font-size: 34px;
+  }
+  .ente-theme .ente-brand-name {
+    font-size: 23px;
+  }
+  .ente-theme .ente-topbar-actions {
+    min-width: 94px;
+    flex: 0 0 auto;
+    gap: 4px;
+    margin-inline-start: auto;
+  }
+  .ente-theme .ente-topbar-actions .ente-button {
+    flex: 0 0 auto;
+    padding-inline: 9px;
+    overflow-wrap: normal;
+    font-size: 13px;
+  }
+  .ente-theme .ente-workspace {
+    padding: 12px 16px 36px;
+  }
+  .ente-theme .ente-section-title {
+    font-size: 26px;
+  }
+  .ente-theme .ente-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ente-theme .ente-search {
+    grid-column: 1 / -1;
+  }
+  .ente-theme .ente-display-disclosure > .ente-button {
+    max-width: 150px;
+    padding-inline: 10px;
+    overflow-wrap: anywhere;
+  }
+  .ente-theme .ente-display-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .ente-theme .ente-account-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ente-theme .ente-card {
+    padding: 16px;
+  }
+  .ente-theme .ente-card-header {
+    margin-bottom: 10px;
+  }
+  .ente-theme .ente-account-menu {
+    position: static;
+  }
+  .ente-theme .ente-menu-popover {
+    top: 62px;
+    right: 12px;
+  }
+  .ente-theme .ente-management-groups {
+    padding-inline: 12px;
+  }
+  .ente-theme .ente-footer {
+    gap: 8px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ente-theme *,
+  .ente-theme *::before,
+  .ente-theme *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .ente-theme .ente-card,
+  .ente-theme .ente-button,
+  .ente-theme .ente-input,
+  .ente-theme .ente-search,
+  .ente-theme .ente-menu-popover {
+    border-color: ButtonText;
+  }
+  .ente-theme .ente-button.is-primary,
+  .ente-theme .ente-button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+  .ente-theme .ente-progress {
+    border: 1px solid CanvasText;
+  }
+  .ente-theme .ente-progress-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .ente-theme .ente-copy-code:disabled {
+    color: GrayText;
+  }
+}
+
+/* The whole card copies its current code. */
+.ente-theme .ente-card {
+  cursor: pointer;
+}
